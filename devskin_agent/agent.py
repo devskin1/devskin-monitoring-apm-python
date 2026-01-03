@@ -26,6 +26,7 @@ class Agent:
             config.server_url,
             config.api_key,
             config.service_name,
+            config.application_id,
             config.debug
         )
 
@@ -54,6 +55,10 @@ class Agent:
 
         # Send service metadata
         self._send_service_metadata()
+
+        # Initialize database instrumentation
+        if self.config.instrument_database:
+            self._init_database_instrumentation()
 
         # Start flush thread
         self.flush_thread = threading.Thread(target=self._flush_loop, daemon=True)
@@ -98,6 +103,15 @@ class Agent:
         except Exception as e:
             if self.config.debug:
                 print(f'[DevSkin Agent] Failed to send service metadata: {e}')
+
+    def _init_database_instrumentation(self) -> None:
+        """Initialize database instrumentation"""
+        try:
+            from .instrumentation.database import instrument_databases
+            instrument_databases(self)
+        except Exception as e:
+            if self.config.debug:
+                print(f'[DevSkin Agent] Failed to initialize database instrumentation: {e}')
 
     def _flush_loop(self) -> None:
         """Background thread for periodic flushing"""
@@ -191,6 +205,7 @@ def init(
     server_url: str,
     api_key: str,
     service_name: str,
+    application_id: str,
     service_version: Optional[str] = None,
     environment: Optional[str] = None,
     enabled: bool = True,
@@ -210,6 +225,7 @@ def init(
         server_url=server_url,
         api_key=api_key,
         service_name=service_name,
+        application_id=application_id,
         service_version=service_version,
         environment=environment,
         enabled=enabled,

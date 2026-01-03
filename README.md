@@ -21,6 +21,7 @@ from devskin_agent.instrumentation import flask_middleware
 agent = init(
     server_url='http://localhost:3000',
     api_key='your-api-key',
+    application_id='your-application-id',  # 🔑 REQUIRED: Links traces to your application
     service_name='my-flask-app',
     service_version='1.0.0',
     environment='production',
@@ -59,6 +60,7 @@ from devskin_agent import init, start_agent
 DEVSKIN_AGENT = init(
     server_url='http://localhost:3000',
     api_key='your-api-key',
+    application_id='your-application-id',  # 🔑 REQUIRED
     service_name='my-django-app',
     environment='production',
 )
@@ -77,6 +79,7 @@ from devskin_agent.instrumentation import fastapi_middleware
 agent = init(
     server_url='http://localhost:3000',
     api_key='your-api-key',
+    application_id='your-application-id',  # 🔑 REQUIRED
     service_name='my-fastapi-app',
 )
 

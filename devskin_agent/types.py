@@ -91,6 +91,7 @@ class AgentConfig:
     server_url: str
     api_key: str
     service_name: str
+    application_id: str
     service_version: Optional[str] = None
     environment: Optional[str] = None
     enabled: bool = True
@@ -98,6 +99,7 @@ class AgentConfig:
     instrument_flask: bool = True
     instrument_django: bool = True
     instrument_fastapi: bool = True
+    instrument_database: bool = True
     batch_size: int = 100
     flush_interval: float = 10.0
     debug: bool = False

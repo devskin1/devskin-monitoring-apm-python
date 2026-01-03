@@ -8,16 +8,23 @@ from .types import Span, Transaction, LogEntry, ErrorData
 class ApiClient:
     """API client for DevSkin backend"""
 
-    def __init__(self, server_url: str, api_key: str, service_name: str, debug: bool = False):
+    def __init__(self, server_url: str, api_key: str, service_name: str, application_id: str = None, debug: bool = False):
         self.server_url = server_url.rstrip('/')
         self.api_key = api_key
         self.service_name = service_name
+        self.application_id = application_id
         self.debug = debug
         self.session = requests.Session()
-        self.session.headers.update({
+
+        headers = {
             'Content-Type': 'application/json',
             'X-DevSkin-API-Key': api_key,
-        })
+        }
+
+        if application_id:
+            headers['X-DevSkin-Application-Id'] = application_id
+
+        self.session.headers.update(headers)
 
     def send_spans(self, spans: List[Span]) -> None:
         """Send spans to the backend"""

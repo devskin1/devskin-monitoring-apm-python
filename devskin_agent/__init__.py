@@ -10,6 +10,7 @@ agent = init(
     server_url='http://localhost:3000',
     api_key='your-api-key',
     service_name='my-python-service',
+    application_id='your-application-id',
     service_version='1.0.0',
     environment='production',
 )
