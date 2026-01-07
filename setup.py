@@ -5,7 +5,7 @@ with open("README.md", "r", encoding="utf-8") as fh:
 
 setup(
     name="devskin-agent",
-    version="1.0.0",
+    version="1.0.1",
     author="DevSkin Team",
     author_email="team@devskin.monitor",
     description="DevSkin Monitor Agent - Python Instrumentation SDK",
